@@ -1,0 +1,11 @@
+[data-tab-content] {
+  display: none;
+}
+
+.active[data-tab-content] {
+  display: block;
+}
+
+.tab.active {
+  border-bottom: 3px solid #3b82f6;
+}

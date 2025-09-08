@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>CodeSurvey</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss/dist/tailwind.min.css" rel="stylesheet">
+    
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <link rel="shortcut icon" href="./img/code_survey_favi.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link  href="https://fonts.googleapis.com/css2?family=Bangers&family=Patrick+Hand&family=Ubuntu+Mono:ital,wght@1,700&display=swap"    rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Goudy+Bookletter+1911&display=swap" rel="stylesheet">
+    <!-- <script src="https://kit.fontawesome.com/yourcode.js" crossorigin="anonymous"></script> -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="./style.css">
+    <style>
+        
+    * {
+    box-sizing:border-box;
+    }
+
+    .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+    body{
+        padding: 0%;
+        margin: 0%;
+        background-image:url('./img/bg.png'); 
+         background-size: auto;
+    }
+
+    </style>
+</head>
+
+<body class=" font-sans leading-normal tracking-normal " >
+
+    <!--Top Anchor Button-->
+    <button class="hidden fixed text-3xl lg:text-lg  border-0 focus:outline-none bg-blue-500 text-white cursor-pointer p-4 rounded-xl z-50 bottom-5 right-8 hover:bg-green-500 w-32 h-28 lg:w-16 lg:h-20 " onclick="topFunction()" id="myBtn" title="Go to top"><i class="fa fa-arrow-up"></i>Top</button>
+
+    <!--NAVBAR-->
+    <header>
+        <nav class=" bg-gray-100 flex items-center justify-between flex-wrap px-6 py-4 relative
+         w-full  z-10 top-0">
+            
+                <!--logo-->
+                <div class="  mr-6  ">
+                    <a href="#home">
+                        <img class="w-80 md:w-60 lg:w-36 xl:w-48  fill-current  " src="./img/code_survey_llc.png"  alt="codesurveyllc_LOGO">
+                        
+  
+                    </a>
+                </div>
+                
+
+              
+
+                <!--Menu BUtton-->
+                <div class="block lg:hidden">
+                    <button id="nav-toggle" class=" flex items-center px-3 py-2 border rounded text-gray-500 border-gray-600 hover:text-black hover:border-yellow-400 ">
+                        <svg class="fill-current h-6 w-6 sm:w-11 sm:h-11" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><title>Menu</title><path d="M0 3h20v2H0V3zm0 6h20v2H0V9zm0 6h20v2H0v-2z"/></svg>
+                    </button>
+                </div>
+                
+                <!-- Menu List-->
+                <div class="w-full flex-grow lg:flex lg:items-center lg:w-auto hidden  pt-6 lg:pt-0" id="nav-content">
+                    <ul class="list-reset lg:flex justify-end flex-1 items-center   md:text-2xl lg:text-lg">
+                    
+                        <!--Home Link-->
+                        <li class=" hover:text-blue-400 " id="home">
+                            <a href="#home" class="relative block  px-2 lg:p-6  lg:text-base font-semibold">Home</a>
+                        </li>
+                    
+                    
+                        <!--GIS Link-->
+                        <li>
+                            <div class="dropdown block relative " id="gisul">
+                                <a class=" text-gray-600 hover:text-blue-400 font-semibold py-2 px-4 inline-flex items-center" href="#gis">
+                                    <span class="mr-1">GIS</span>
+                                </a>
+                                
+                                <ul class="dropdown-menu absolute hidden text-gray-600 pt-1 lg"   >
+                                        <li class=""><a class="rounded-t bg-gray-200 hover:bg-gray-300  py-2 px-4 block whitespace-no-wrap" href="#gis">Image
+                                                Processing</a></li>
+                                        <li class=""><a class="bg-gray-200 hover:bg-gray-300 py-2 px-4 block whitespace-no-wrap" href="#gis">Geo
+                                                Referemcing</a>
+                                        </li>
+                                        <li class=""><a class="rounded-b bg-gray-200 hover:bg-gray-300 py-2 px-4 block whitespace-no-wrap" href="#gis">Parcel
+                                                Mapping</a></li>
+                                        <li class=""><a class="rounded-b bg-gray-200 hover:bg-gray-300 py-2 px-4 block whitespace-no-wrap" href="#gis">Land
+                                                Use</a></li>
+                                    </ul>
+                                
+                                
+                            </div>
+                        </li>
+                            
+                        
+                    
+                        <!--Photogrammetry Link-->
+                        <li>
+                            <div class="dropdown inline-block relative" id="photoul">
+                                <a class=" text-gray-600 hover:text-blue-400 font-semibold py-2 px-4 inline-flex items-center" href="#photogrammetry">
+                                    <span class="mr-1">Photogrammetry</span>
+                                </a>
+                                <ul class="dropdown-menu absolute hidden text-gray-600 pt-1">
+                                    <li class=""><a  class="rounded-t bg-gray-200 hover:bg-gray-300  py-2 px-4 block whitespace-no-wrap"
+                                            href="#photogrammetry">Aerial Triangulation</a></li>
+                                    <li class=""><a class="bg-gray-200 hover:bg-gray-300 py-2 px-4 block whitespace-no-wrap" href="#photogrammetry">DTM</a>
+                                    </li>
+                                    <li class=""><a class="rounded-b bg-gray-200 hover:bg-gray-300 py-2 px-4 block whitespace-no-wrap"
+                                            href="#photogrammetry">DEM</a></li>
+                                    <li class=""><a class="rounded-b bg-gray-200 hover:bg-gray-300 py-2 px-4 block whitespace-no-wrap"
+                                            href="#photogrammetry">Mapping all scales</a></li>
+                                    <li class=""><a class="rounded-b bg-gray-200 hover:bg-gray-300 py-2 px-4 block whitespace-no-wrap"
+                                            href="#photogrammetry">UAV</a></li>
+                                    <li class=""><a class="rounded-b bg-gray-200 hover:bg-gray-300 py-2 px-4 block whitespace-no-wrap"
+                                            href="#photogrammetry">Ortho</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                    
+                        
+                        <li class="dropdown inline-block relative">
+                            
+                                <a class=" text-gray-600 hover:text-blue-400 font-semibold py-2 px-4 inline-flex items-center" href="#lidar">
+                                    <span class="mr-1">LiDAR</span>
+                                </a>
+                                <ul class="dropdown-menu absolute hidden text-gray-600 pt-1">
+                                    <li class=""><a class="rounded-t bg-gray-200 hover:bg-gray-300  py-2 px-4 block whitespace-no-wrap"
+                                            href="#lidar">Bare Earth Classification</a></li>
+                                    <li class=""><a class="bg-gray-200 hover:bg-gray-300 py-2 px-4 block whitespace-no-wrap" href="#lidar">All Features Classification</a>
+                                    </li>
+                                    <li class=""><a class="rounded-b bg-gray-200 hover:bg-gray-300 py-2 px-4 block whitespace-no-wrap"
+                                            href="#lidar">Powerline Classification</a></li>
+                                    <li class=""><a class="rounded-b bg-gray-200 hover:bg-gray-300 py-2 px-4 block whitespace-no-wrap"
+                                            href="#lidar">PLS Cadd Conversion</a></li>
+                                    <li class=""><a class="rounded-b bg-gray-200 hover:bg-gray-300 py-2 px-4 block whitespace-no-wrap"
+                                            href="#lidar">PLS Cadd Mapping</a></li>
+                                    <li class=""><a class="rounded-b bg-gray-200 hover:bg-gray-300 py-2 px-4 block whitespace-no-wrap"
+                                            href="#lidar">Terrestrial</a></li>
+                                </ul>
+                            
+                        </li>
+                    
+                    
+                        <li>
+                            <div class="dropdown inline-block relative">
+                                <a class=" text-gray-600 hover:text-blue-400 font-semibold py-2 px-4 inline-flex items-center" href="#cad">
+                                    <span class="mr-1">CAD</span>
+                                </a>
+                                
+                            </div>
+                        </li>
+                    
+                        
+                        <li>
+                            <div class="dropdown inline-block relative">
+                                <a class=" text-gray-600 hover:text-blue-400 font-semibold py-2 px-4 inline-flex items-center" href="#web">
+                                    <span class="mr-1">WEB</span>
+                                </a>
+                                <ul class="dropdown-menu absolute hidden text-gray-600 pt-1">
+                                    <li class=""><a class="rounded-t bg-gray-200 hover:bg-gray-300  py-2 px-4 block whitespace-no-wrap"
+                                            href="#web">Web Design Services</a></li>
+                                    <li class=""><a class="bg-gray-200 hover:bg-gray-300 py-2 px-4 block whitespace-no-wrap" href="#web">Web Development Services</a>
+                                    </li>
+                                    
+                                </ul>
+                            </div> 
+                        </li>
+                    
+                        <!--About Us Link-->
+                        <li class=" hover:text-blue-400 ">
+                            <a href="#about" class="relative block py-6 px-2 lg:p-6  lg:text-base font-semibold">About Us</a>
+                        </li>
+                    
+                        <!--Contact Us Link-->
+                        <li class=" hover:text-blue-400 ">
+                            <a  href="mailto:kumar@codesurveyllc.com" class="relative block py-6 px-2 lg:p-6  lg:text-base font-semibold">Contact Us</a>
+                        </li>
+                    
+                    
+                    
+                    
+                    </ul>
+                </div>
+                
+            
+        </nav>
+    </header>
+
+    <!--section one-->
+    <div class="mt-24 py-36 flex flex-col lg:flex-row lg:w-full justify-around items-center bg-cover  " >  
+
+        <div class="flex flex-col items-center  ">
+            <h1 class="text-8xl text-black lg:text-6xl" style="font-family: 'Bangers', cursive;">Engaging line</h1>
+            <br>
+            <p class=" text-4xl lg:text-2xl text-gray-900 font-semibold " style="font-family: 'Ubuntu Mono', monospace;">Code Survey team make’s complete effort<br> to be your base line for GIS, Photogrammetry,<br> LiDAR, CAD & Web experts - Code
+            Survey.</p>
+            
+            <br>
+            <br>
+            <div>
+                <button
+                    class="bg-blue-600 text-white w-20 mr-3 border-0 hover:bg-blue-400 focus:outline-none rounded-full py-1.5  text-center    text-lg font-semibold" >
+                    <a href="#gis">GIS</a> </button>
+                <button
+                    class="bg-blue-600 text-white w-40 mr-3 border-0  hover:bg-blue-400 focus:outline-none rounded-full py-1.5  text-center    text-lg font-semibold" ><a href="#photogrammetry">Photogrammetry</a> </button>
+                <button
+                    class="bg-blue-600 text-white w-20 mr-3 border-0 hover:bg-blue-400 focus:outline-none rounded-full py-1.5  text-center    text-lg font-semibold" ><a href="#lidar">LiDAR</a></button>
+                <button
+                    class="bg-blue-600 text-white w-20 mr-3 border-0 hover:bg-blue-400 focus:outline-none rounded-full py-1.5  text-center    text-lg font-semibold" ><a href="#cad">CAD</a></button>
+                <button
+                    class="bg-blue-600 text-white w-20 mr-3 border-0 hover:bg-blue-400 focus:outline-none rounded-full py-1.5  text-center    text-lg font-semibold" ><a href="#web">WEB</a></button> 
+            </div>
+            <div class="flex flex-col justify-around items-center mt-12 w-96 lg:flex-row ">
+                <h1 class="text-4xl lg:text-2xl  text-black" style="font-family: 'Bangers', cursive;">for more info   <i class="fa fa-arrow-right"></i>     </h1>
+                <br>
+                <a class="bg-red-400 hover:bg-red-600   text-white w-44 lg:w-36   mr-3 border-0 focus:outline-none rounded-full py-1.5  text-center text-2xl lg:text-lg font-semibold" href="#instruction">
+                    Learn More</a>
+
+            </div>
+
+            <!--PopUp-->
+            <!-- <div id="popup" class=" fixed top-0 right-0 bottom-0 left-0 " style="background: rgba(0, 0, 0, 0.7); transition: opacity 500ms; visibility: hidden; opacity: 0;">
+                
+                <div class="popup  ">
+                    <div class="flex flex-col items-stretch rounded-lg bg-gradient-to-r from-gray-200 via-gray-50 to-gray-200 p-16 ">
+                        <div class=" mx-40 flex  justify-start">
+                            <div class="w-80 mr-28">
+                                <h1 class="text-2xl font-semibold" style="font-family: 'Ubuntu Mono', monospace;">Step One</h1>
+                                <br>
+                                <p class="text-xl font-medium" style="font-family: 'Goudy Bookletter 1911', serif;">Project discussions
+                                    and confirmation by mutually agreeing on highlevel requirements and tentative delivery timeline
+                                    with
+                                    highest quality.</p>
+                            </div>
+                
+                            <img src="./img/agreement.svg" width="200px" height="200px" alt="">
+                        </div>
+                        <br>
+                        <br>
+                        <div class=" mx-40 flex  justify-end">
+                            <img src="./img/select.svg" width="200px" height="200px" alt="">
+                            <div class="w-80 ml-28">
+                                <h1 class="text-2xl font-semibold" style="font-family: 'Ubuntu Mono', monospace;">Step Two</h1>
+                                <p class="text-xl font-medium" style="font-family: 'Goudy Bookletter 1911', serif;">Project discussions
+                                    and confirmation by mutually agreeing on highlevel requirements and tentative delivery timeline
+                                    with
+                                    highest quality.</p>
+                            </div>
+                
+                        </div>
+                        <br>
+                        <br>
+                        <div class=" mx-40 flex  justify-start">
+                            <div class="w-80 mr-28">
+                                <h1 class="text-2xl font-semibold" style="font-family: 'Ubuntu Mono', monospace;">Step Three</h1>
+                                <p class="text-xl font-medium" style="font-family: 'Goudy Bookletter 1911', serif;">Arranging and
+                                    Processing the project as per the requirments.</p>
+                            </div>
+                
+                            <img src="./img/work.svg" width="200px" height="200px" alt="">
+                        </div>
+                        <br>
+                        <br>
+                        <div class=" mx-40 flex  justify-end">
+                            <img src="./img/delivery.svg" width="200px" height="200px" alt="">
+                            <div class="w-80 ml-28">
+                                <h1 class="text-2xl font-semibold" style="font-family: 'Ubuntu Mono', monospace;">Step Four</h1>
+                                <p class="text-xl font-medium" style="font-family: 'Goudy Bookletter 1911', serif;">Deliver the best
+                                    quality project data tot he client after performing the QA and QC process.</p>
+                            </div>
+                
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+            
+            
+        </div>
+        <div class="transform scale-100">
+            <img src="./img/gps.png" alt="GPS_image">
+        </div>
+        
+    </div>
+
+    <!--section two-->
+    <div class="m-16   " id="instruction">
+        <div class="flex flex-col  items-center lg:justify-center  rounded-lg bg-gradient-to-r from-blue-100 via-gray-100 to-blue-100 p-16 px-16 xl:px-80 ">
+            <div class="  flex  justify-start flex-col lg:flex-row   lg:w-full lg:">
+                <div class="w-full mr-0 lg:mr-28 lg:w-80">
+                    <h1 class="text-6xl  lg:text-4xl font-semibold" style="font-family: 'Ubuntu Mono', monospace;">Step One</h1>
+                    <br>
+                    <p class="text-4xl lg:text-xl font-medium" style="font-family: 'Goudy Bookletter 1911', serif;">Project discussions and confirmation by mutually agreeing on highlevel requirements and tentative delivery timeline
+                        with
+                        highest quality.</p>
+                </div>
+                
+                <img src="./img/agreement.svg" width="200px" height="200px" alt="agreement_image">
+            </div>
+            <br>
+            <br>
+            <div class="  flex  justify-end flex-col-reverse lg:flex-row    lg:w-full">
+                <img src="./img/select.svg" width="200px" height="200px" alt="select_image">
+                <div class="w-full ml-0 lg:ml-28 lg:w-80">
+                    <h1 class="text-6xl  lg:text-4xl font-semibold" style="font-family: 'Ubuntu Mono', monospace;">Step Two</h1>
+                    <p class="text-4xl lg:text-xl font-medium" style="font-family: 'Goudy Bookletter 1911', serif;">Project discussions and confirmation by mutually agreeing on highlevel requirements and tentative delivery timeline
+                        with
+                        highest quality.</p>
+                </div>
+                
+            </div>
+            <br>
+            <br>
+            <div class="  flex  justify-start flex-col lg:flex-row   lg:w-full ">
+                <div class="w-full mr-0 lg:mr-28 lg:w-80">
+                    <h1 class="text-6xl  lg:text-4xl font-semibolds" style="font-family: 'Ubuntu Mono', monospace;">Step Three</h1>
+                    <br>
+                    <p class="text-4xl lg:text-xl font-medium " style="font-family: 'Goudy Bookletter 1911', serif;">Arranging and Processing the project as per the requirments.Arranging and Processing the project as per the requirments.</p>
+                </div>
+                <br>
+                <img src="./img/work.svg" width="200px" height="200px" alt="work_image">
+            </div>
+            <br>
+            <br>
+            <div class=" flex  justify-end flex-col-reverse lg:flex-row   lg:w-full"> 
+                <img src="./img/delivery.svg" width="200px" height="200px" alt="delivary_image">
+                <div class="w-full ml-0 lg:ml-28 lg:w-80">
+                    <h1 class="text-6xl  lg:text-4xl font-semibold" style="font-family: 'Ubuntu Mono', monospace;">Step Four</h1>
+                    <p class="text-4xl lg:text-xl font-medium" style="font-family: 'Goudy Bookletter 1911', serif;">Deliver the best quality project data tot he client after performing the QA and QC process.</p>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+    <!--section three-->
+    <div class="tabs bg-gray-100  w-11/12 ml-10 lg:ml-20 mb-48 relative p-12 overflow-hidden" id="gislink"  > 
+        <div class="text-8xl text-gray-800 flex justify-center mb-12 lg:text-6xl" style="font-family: 'Bangers', cursive;" id="gis" >
+        <h1>GIS Technology</h1>
+        </div>
+        <ul class="flex justify-around relative text-2xl text-gray-700 tracking-wider  " style="font-family: 'Bangers', cursive;">
+            <li class="active pb-2 tab cursor-pointer hover:text-blue-500" data-tab-target="#image-processing">Image Processing</li>
+            <li class=" tab cursor-pointer hover:text-blue-500" data-tab-target="#parcel-mapping">Parcel Mapping</li>
+            <li class="tab  cursor-pointer hover:text-blue-500" data-tab-target="#geo-referencing">Geo Referencing</li>
+            <li class="tab cursor-pointer hover:text-blue-500" data-tab-target="#land-use">Land Use Mapping</li>
+        </ul>
+        
+        <div class="content mt-10 mx-14">
+            <div class="active" id="image-processing" data-tab-content>
+                
+                
+                <img class="w-full rounded-xl " src="./img/img3.jpg" alt="image_processing-image">
+                <br>
+                <p class="text-4xl lg:text-xl mt-6 font-semibold" style="font-family: 'Goudy Bookletter 1911', serif;">The processing of imagery into quality raster data products to extract information from it. This includes removing
+                distortions in the images (georectification, Orthorectification) and ensuring that the output is of high quality in
+                terms of clarity, resolution and colour. The processing consists of georeferencing images, Orthorectification,
+                mosaicing, colour balancing, and cutting to specified output formats. Code Survey is able to produce a seamless raster
+                data product from multiple image tiles. handling large volumes of images, automating many of the data management
+                processes in this activity, and is able to pass on the gains in productivity to the client in terms of fast turnaround.</p>
+            </div>
+            <div id="parcel-mapping"  data-tab-content>
+                
+                <img class="w-full rounded-xl " src="./img/img2.jpg" alt="parcel-mapping-image">
+                <p class="text-4xl lg:text-xl mt-6 font-semibold" style="font-family: 'Goudy Bookletter 1911', serif;">Updating the boundaries (Parcels) for all Public and Private lands.
+                
+                Parcel maps are typically maintained at a variety of scales,which shows only diagram layouts,legal description documents
+                describing boundary ownership for a given parcel. Parcel maps of an area provide more than a representation of
+                ownership.
+                
+                Legal boundaries for public and private properties. Code Survey conversion products provides location, size, shape, and
+                parcel identification number. This allows for easy identification of where a specific property is located relative to
+                adjacent properties and public roadways. Parcel data is derived from existing maps (scans or hard copies) and legal
+                information by geospatially registering imagery using a heads-up digitizing technique. Parcels also can be collected by
+                employing COGO methods to enter the legal meets and bounds. These parcel mapping processes are used to create a new
+                parcel base map or update an existing base map for AutoCAD or ESRI environments.</p>
+            </div>
+            <div id="geo-referencing" data-tab-content>
+                
+                <img class="w-full rounded-xl " src="./img/img1.jpg" alt="geo-referencing-image">
+                <p class="text-4xl lg:text-xl mt-6 font-semibold" style="font-family: 'Goudy Bookletter 1911', serif;">Associating the image with the coordinate system or as per photo image requirement of the client. We work on supplied
+                images like historic maps and satellite images on which we can digitize and update the information as per requirement.</p>
+            </div>
+            <div id="land-use" data-tab-content>
+                
+                <img class="w-full h-5/6 rounded-xl " src="./img/land2.jfif" alt="land-use-image">
+                <p class="text-4xl lg:text-xl mt-6 font-semibold" style="font-family: 'Goudy Bookletter 1911', serif;">Categories, such as forest, water, Unpaved and paved surfaces. Code Survey uses remotely sensed imagery and derives land
+                resource. It is used in the fields of urban planning, land management, and natural resource conservation. Changes in
+                land use and land cover are regular, rapid, and so can have significant impacts for people, the economy, and the
+                environment. Complete assessment of vacant land for the development activities.
+                <ul class=" ml-24 mt-6 text-4xl lg:text-xl font-semibold" style="font-family: 'Goudy Bookletter 1911', serif;">
+                    <li>Water and drainage</li>
+                    <li>Urban development planning</li>
+                    <li>Vegetation Coverage</li>
+                    <li>Irrigation purpose</li>
+                    <li>Recreation spaces</li>
+                    <li>Planning of green spaces for various use in the development</li>
+                </ul></p>
+            </div>
+            
+        </div>
+    </div>
+
+    <!--Section Four-->
+    <div class="bg-gray-100 w-11/12 ml-10 lg:ml-20 mb-48 relative p-12  " id="lidar">
+        <div class="text-8xl text-gray-800 flex justify-center mb-12 lg:text-6xl" style="font-family: 'Bangers', cursive;">
+            <h1>LiDAR (Light Detection & Ranging)</h1>
+        </div>
+        <div class="inline lg:flex ">
+            <img src="./img/lidar.png" alt="lidar-image" class="w-full lg:w-3/6 rounded-xl">
+            <div class="ml-8 flex flex-col  justify-center mt-10 lg:mt-0 lg:ml-24">
+                <p class="text-4xl lg:text-xl mt-6 font-semibold" style="font-family: 'Goudy Bookletter 1911', serif;">Lidar, which stands for Light Detection and Ranging, is a remote sensing method that uses light in the form of a pulsed
+                laser to measure ranges (variable distances) to the Earth. These light pulses—combined with other data recorded by the
+                airborne system — generate precise, three-dimensional information about the shape of the Earth and its surface
+                characteristics. A lidar instrument principally consists of a laser, a scanner, and a specialized GPS receiver.
+                Airplanes and helicopters are the most commonly used platforms for acquiring lidar data over broad areas. Two types of
+                lidar are topographic and bathymetric. Topographic lidar typically uses a near-infrared laser to map the land, while
+                bathymetric lidar uses water-penetrating green light to also measure seafloor and riverbed elevations.</p>
+                <br>
+                <br>
+                <h3 class=" ml-20 mt-6 text-4xl lg:text-xl font-semibold" style="font-family: 'Goudy Bookletter 1911', serif;">Following services are offered:</h3>
+                <br>
+                <ul class=" ml-24 mt-6 text-4xl lg:text-xl font-semibold" style="font-family: 'Goudy Bookletter 1911', serif;">
+                    
+                    <li> <i class="fa fa-check text-blue-400"></i> Bare Earth Classification</li>
+                    <li><i class="fa fa-check text-blue-400"></i> All Features Classification</li>
+                    <li><i class="fa fa-check text-blue-400"></i> Powerline Classification</li>
+                    <li><i class="fa fa-check text-blue-400"></i> PLS CADD Conversion</li>
+                    <li><i class="fa fa-check text-blue-400"></i> PLS CADD Mapping</li>
+                    <li><i class="fa fa-check text-blue-400"></i> Terrestrial</li>
+                </ul>
+            </div>
+        </div>    
+    </div>
+
+    <!--section five-->
+    <div class="bg-gray-100 w-11/12 ml-10 lg:ml-20 mb-48 relative p-12 " id="photogrammetry">
+        <div class="text-8xl text-gray-800 flex justify-center mb-12 lg:text-6xl" style="font-family: 'Bangers', cursive;">
+            <h1>Photogrammetry</h1>
+        </div>
+        <div class="inline lg:flex ">
+            <img src="./img/photogrammetry.png" alt="photogrammetry-image" class="w-full lg:w-3/6 rounded-xl">
+            <div class="ml-8 flex flex-col  justify-center mt-10 lg:mt-0 lg:ml-24">
+                <p class="text-4xl lg:text-xl mt-6 font-semibold" style="font-family: 'Goudy Bookletter 1911', serif;">
+                    Photogrammetry, as its name implies, is a 3-dimensional coordinate measuring technique that uses photographs as the
+                    fundamental medium for metrology (or measurement). The fundamental principle used by Photogrammetry is triangulation or
+                    more specifically called Aerial Triangulation. By taking photographs from at least two different locations, so-called
+                    “lines of sight” can be developed from each camera to points on the object. These lines of sight (sometimes called rays
+                    owing to their optical nature) are mathematically intersected to produce the 3-dimensional coordinates of the points of
+                    interest.
+                </p>
+                <br>
+                <br>
+                <h3 class=" ml-20 mt-6 text-4xl lg:text-xl font-semibold"
+                    style="font-family: 'Goudy Bookletter 1911', serif;">Following services are offered:</h3>
+                <br>
+                <ul class=" ml-24 mt-6 text-4xl lg:text-xl font-semibold"
+                    style="font-family: 'Goudy Bookletter 1911', serif;">
+    
+                    <li><i class="fa fa-check text-blue-400"></i> Aerial Triangulation</li>
+                    <li><i class="fa fa-check text-blue-400"></i> DTM</li>
+                    <li><i class="fa fa-check text-blue-400"></i> DEM</li>
+                    <li><i class="fa fa-check text-blue-400"></i> Mapping All Scales</li>
+                    <li><i class="fa fa-check text-blue-400"></i> UAV</li>
+                    <li><i class="fa fa-check text-blue-400"></i> Ortho</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+    <!--section six-->
+    <div class="bg-gray-100 w-11/12 ml-10 lg:ml-20 mb-48 relative p-12" id="cad">
+        <div class="text-8xl text-gray-800 flex justify-center mb-12 lg:text-6xl" style="font-family: 'Bangers', cursive;">
+            <h1>CAD Engineering</h1>
+        </div>
+        <div class="inline lg:flex ">
+            <img src="./img/cad.png" alt="cad-image" class="w-full lg:w-3/6 rounded-xl">
+            <div class="ml-8 flex flex-col  justify-center mt-10 lg:mt-0 lg:ml-24">
+                <p class="text-4xl lg:text-xl mt-6 font-semibold" style="font-family: 'Goudy Bookletter 1911', serif;">
+                    Code Survey LLC team specializes in connecting clients and firms with top-quality CAD drafting and design services. Whatever the
+                    nature or scope of your project, we'll connect you with expert drafting talent that will work with you to meet your
+                    project goals and timeline. With our global network of CAD drafters, together with efficient business practices and
+                    lower overhead costs, Code Survey LLC team is able to offer top-quality drafting services at a much more affordable price point
+                    than conventional drafting and design firms.
+                </p>
+                <br>
+                <br>
+                <h3 class=" ml-20 mt-6 text-4xl lg:text-xl font-semibold"
+                    style="font-family: 'Goudy Bookletter 1911', serif;">Following services are offered:</h3>
+                <br>
+                <ul class=" ml-24 mt-3 text-4xl lg:text-xl font-semibold"
+                    style="font-family: 'Goudy Bookletter 1911', serif;">
+    
+                    <li><i class="fa fa-check text-blue-400"></i> Topographical and relief maps</li>
+                    <li><i class="fa fa-check text-blue-400"></i> CAD to BIM conversion</li>
+                    <li><i class="fa fa-check text-blue-400"></i> Design development</li>
+                    <li><i class="fa fa-check text-blue-400"></i> Construction documentation</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!--section seven-->
+    <div class="bg-gray-100 w-11/12 ml-10 lg:ml-20 mb-48 relative p-12 " id="web">
+        <div class="text-8xl text-gray-800 flex justify-center mb-12 lg:text-6xl" style="font-family: 'Bangers', cursive;">
+            <h1>WEB Services</h1>
+        </div>
+        <div class="inline lg:flex ">
+            <img src="./img/web.jfif" alt="web-image" class="w-full lg:w-3/6 rounded-xl">
+            <div class="ml-8 flex flex-col  justify-center mt-10 lg:mt-0 lg:ml-24">
+                <p class="text-4xl lg:text-xl mt-6 font-semibold" style="font-family: 'Goudy Bookletter 1911', serif;">
+                    Code Survey LLC Web Design team creates strong internet marketing campaigns and effective web presences for small to medium size
+                    businesses. We specialize in designing powerful branding and developing W3C standards compliant websites that are
+                    compatible with the latest devices.
+ 
+                    A group of professional web designers and developers, we are dedicated to creating powerful, effective and engaging
+                    websites. Our bold design style and use of ultra-clean, standards-based markup code combine to produce websites that
+                    boast exceptional search engine result positions, increased conversions and superior visitor loyalty.
+                </p>
+                <br>
+                <br>
+                <h3 class=" ml-20 mt-6 text-4xl lg:text-xl font-semibold"
+                    style="font-family: 'Goudy Bookletter 1911', serif;">Following types of Web Development services are provided:</h3>
+                <br>
+                <ul class=" ml-24 mt-3 text-4xl lg:text-xl font-semibold"
+                    style="font-family: 'Goudy Bookletter 1911', serif;">
+    
+                    <li><i class="fa fa-check text-blue-400"></i> UAV - Unmanned aerial vehicle</li>
+                    <li><i class="fa fa-check text-blue-400"></i> Ortho</li>
+                    
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!--section eight-->
+    <div class="bg-gray-100 w-11/12 ml-10 lg:ml-20 mb-48 relative p-12 " id="about">
+        <div class="text-8xl text-gray-800 flex justify-center mb-12 lg:text-6xl" style="font-family: 'Bangers', cursive;">
+            <h1>About US</h1>
+        </div>
+        <div class="">
+            
+            <div class="ml-8 flex flex-col  justify-center mt-10 lg:mt-0 lg:ml-24">
+                <p class="text-4xl lg:text-xl mt-6 font-semibold" style="font-family: 'Goudy Bookletter 1911', serif;">
+                    Code Survey is India’s leading IT based company providing Services to Geospatial and Engineering sector. With
+                    experienced team of GIS, CAD & web experts, Code Survey has developed a successful track record with industry proven and
+                    mature focusing on successful project delivery all across the globe.
+                    
+                    Code Survey always employs the best draftsmen, GIS and CAD engineers, Mapping Experts, LiDAR technicians, 3D experts,
+                    Web Developers. Our cost effective quality services it's going to be a win-win situation.
+                    
+                    Utilizing latest applications and tools, we provide quality Mapping, Data Management, Image Processing, CAD Engineering,
+                    BIM, LiDAR & 3D Mapping services.
+                    
+                    We are the premier service provider in the areas of GIS, CAD, LiDAR, Photogrammetry & Web services and provide wide
+                    range of geospatial services across GIS, floor plans, remote sensing, Photogrammetry, LiDAR and CAD engineering, CAD
+                    drafting.
+                </p>
+                <br>
+                
+                
+            </div>
+        </div>
+    </div>
+
+    <!--section nine-->
+    <div class="bg-gray-100 w-11/12 ml-10 lg:ml-20 mb-48 relative p-12  " id="contact">
+        <div class="text-8xl text-gray-800 flex justify-center mb-12 lg:text-6xl" style="font-family: 'Bangers', cursive;">
+            <h1>Contact Us</h1>
+        </div>
+        <div class="">
+    
+            <div class="ml-8  mt-10 lg:mt-0 lg:ml-24">
+                
+                <pre class="text-4xl lg:text-xl mt-6 font-semibold" style="font-family: 'Goudy Bookletter 1911', serif;">
+                    Code Survey LLC
+                    
+                    MIG : 90
+                    KPHB Colony
+                    Hyderabad
+                    Pin Code : 500072
+                    India
+                    
+                    Contact : +91-9618069572
+                    
+                    Email : kumar@codesurveyllc.com
+                </pre>
+                <br>
+    
+    
+            </div>
+        </div>
+    </div>
+
+    
+    
+
+    <script src="./script.js"> </script>
+</body>
+
+</html>
